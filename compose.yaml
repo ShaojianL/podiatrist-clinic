@@ -2,12 +2,4 @@ services:
   clinic:
     build: .
     ports:
-      - "3000:3000"
-    environment:
-      ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD before starting the clinic}
-    volumes:
-      - clinic-data:/app/data
-    restart: unless-stopped
-
-volumes:
-  clinic-data:
+      - "3000:80"

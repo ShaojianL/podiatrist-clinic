@@ -1,3 +1,4 @@
+/* Base layout and typography */
 :root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; color: #173c38; background: #fff; }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -6,7 +7,10 @@ body { margin: 0; }
 .header-inner, .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 0; }
 .brand { color: #1d6258; font-size: 1.35rem; font-weight: 750; text-decoration: none; }
 .brand span { color: #173c38; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 .nav-link { color: #173c38; font-weight: 650; text-decoration: none; }
+
+/* Welcome and shared content */
 .hero { position: relative; overflow: hidden; background: #e7f2eb; }
 .hero-inner { position: relative; z-index: 1; padding: 7rem 0 8rem; }
 .eyebrow { color: #438577; font-size: .75rem; font-weight: 750; letter-spacing: .14em; }
@@ -24,20 +28,19 @@ p { line-height: 1.7; }
 .section { padding: 6rem 0; }
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
 .about-grid > div:last-child { padding-top: 1rem; }
+
+/* Contact and footer */
 .contact-section { background: #f5f7f2; }
 .section-intro { color: #536e67; }
 .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
 .contact-grid > div { border-top: 1px solid #a9c5b8; padding-top: 1rem; }
 .preserve { white-space: pre-line; }
 footer { background: #173c38; color: #e7f2eb; font-size: .85rem; }
-.admin { max-width: 760px; padding: 4rem 0 6rem; }
-.admin h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
-form { display: grid; gap: .5rem; margin-top: 2rem; }
-label { margin-top: 1rem; font-weight: 700; }
-textarea { width: 100%; padding: .8rem; border: 1px solid #9bb9ad; border-radius: 4px; font: inherit; resize: vertical; }
-form .button { justify-self: start; }
-.success { padding: 1rem; background: #e7f2eb; }
+.error { color: #a52222; }
+
+/* Small screens */
 @media (max-width: 650px) {
+  .header-inner { flex-wrap: wrap; }
   .hero-inner { padding: 5rem 0; }
   .hero-decoration { opacity: .5; }
   .section { padding: 4rem 0; }

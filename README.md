@@ -1,33 +1,50 @@
 # Podiatrist clinic
 
-A simple clinic website with an admin page for editing its information.
+A small, static clinic website. It runs entirely in the browser and can be
+published on GitHub Pages; it does not require a server or a build step.
 
-## Run with Docker
+## Edit the website
 
-Set a strong admin password and start the application:
+- Edit `clinic-data.js` to update the clinic name, welcome message, services,
+  phone, address, and opening hours. Change `staffTab` to rename the staff
+  navigation tab, page heading, and browser title together. Keep the surrounding quotes and commas;
+  escape an apostrophe in single-quoted text as `\'`, and use `\n` for a new
+  line. Replace the sample details before publishing.
+- Edit `index.html` and `staff/index.html` for the page structure and
+  `style.css` for their appearance. `app.js` puts clinic details into the pages.
+- Serve the site over HTTP to preview navigation, for example with
+  `python3 -m http.server 8000`, then visit <http://localhost:8000>. The staff
+  page is at `/staff/` (requests to `/staff` redirect there). JavaScript must
+  be enabled.
 
-```sh
-export ADMIN_PASSWORD='choose-a-strong-password'
-docker compose up --build -d
-```
+The former password-protected `/admin` page is no longer available. Changes are
+made in the repository and become public when committed and deployed. Any
+information saved by the old server remains in its existing Docker volume or
+local `data/clinic.json` file; copy the values into `clinic-data.js` before
+switching. The new website does not read or modify the old data.
 
-Visit [localhost:3000](http://localhost:3000) for the front page and
-[localhost:3000/admin](http://localhost:3000/admin) to edit it. Sign in with
-username `admin` and the password you set above. Replace the sample information
-with your clinic's details before publishing.
+For Docker, find the old volume with `docker volume ls`, then inspect its data
+with `docker run --rm --mount source=VOLUME_NAME,target=/old,readonly alpine cat /old/clinic.json`
+(replace `VOLUME_NAME` with the actual name). Do not remove the volume until
+you have copied and verified the details.
 
-Changes are stored in the `clinic-data` Docker volume and survive container
-restarts and rebuilds. Back up this volume to preserve your information. Stop
-the application with `docker compose down` (adding `-v` deletes the saved data).
-The admin password is required at startup; change it by updating the environment
-and recreating the container.
+## Publish on GitHub Pages
 
-HTTP Basic authentication does not encrypt credentials. For public deployment,
-place the app behind an HTTPS reverse proxy and restrict access to `/admin`.
-Keep the password private and do not commit it to the repository.
+1. Commit and push the website files to GitHub.
+2. In the repository's **Settings → Pages**, select **Deploy from a branch**.
+3. Choose the branch containing the site and the **/(root)** folder, then save.
+4. Open the URL shown in Pages settings once deployment finishes. Push future
+   edits to the selected branch to update the site.
 
-## Local development
+GitHub Pages must be available for the repository under its visibility and
+account plan. All published site files and clinic details are public.
 
-With Node.js 20 or newer, run `ADMIN_PASSWORD='your-password' npm start`.
-The app listens on port 3000 by default; `PORT` and `DATA_DIR` can override the
-port and storage directory. Run the tests with `npm test`.
+## Optional Docker preview
+
+Run `docker compose up --build` and visit <http://localhost:3000>. Stop it with
+`docker compose down`. The container serves the static files and does not use
+the old admin password or data volume.
+
+## Tests
+
+With Node.js 20 or newer, run `npm test`.

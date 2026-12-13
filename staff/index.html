@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-clinic-field="staffTab">Staff</title>
+  <link rel="stylesheet" href="../style.css">
+  <script defer src="../clinic-data.js"></script>
+  <script defer src="../app.js"></script>
+</head>
+<body>
+  <!-- Header and clinic navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../">✳ <span data-clinic-field="name"></span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="./" aria-current="page" data-clinic-field="staffTab"></a>
+        <a class="nav-link" href="../#contact">Contact us <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Staff page -->
+  <main>
+    <p id="clinic-status" class="container" role="status">Loading clinic information. If this message remains, check that JavaScript is enabled and the site files are available.</p>
+    <noscript><p class="container error">Please enable JavaScript to view the clinic information.</p></noscript>
+    <section class="section">
+      <div class="container">
+        <h1 data-clinic-field="staffTab"></h1>
+        <p>圆圆的脑袋，大大耳朵，.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>✳ <span data-clinic-field="name"></span></span>
+      <span>Care for every step.</span>
+    </div>
+  </footer>
+</body>
+</html>

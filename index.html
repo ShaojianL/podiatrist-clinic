@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-clinic-field="name">Clinic website</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="clinic-data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <!-- Header and clinic navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">✳ <span data-clinic-field="name"></span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-link" href="staff/" data-clinic-field="staffTab"></a>
+        <a class="nav-link" href="#contact">Contact us <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <p id="clinic-status" class="container" role="status">Loading clinic information. If this message remains, check that JavaScript is enabled and the site files are available.</p>
+    <noscript><p class="container error">Please enable JavaScript to view the clinic information.</p></noscript>
+
+    <!-- Welcome -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">WELCOME TO <span data-clinic-field="name"></span></p>
+        <h1 data-clinic-field="tagline"></h1>
+        <p class="lead preserve" data-clinic-field="welcome"></p>
+        <a class="button" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-decoration" aria-hidden="true">✳</div>
+    </section>
+
+    <!-- Services -->
+    <section class="section">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">HOW WE CAN HELP</p>
+          <h2>Care for every step.</h2>
+        </div>
+        <div>
+          <h3>Our services</h3>
+          <p class="preserve" data-clinic-field="services"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact details -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <p class="eyebrow">WE’RE HERE TO HELP</p>
+        <h2>Come say hello.</h2>
+        <p class="section-intro">Get in touch with our clinic to find out more.</p>
+        <div class="contact-grid">
+          <div><h3>Phone</h3><p class="preserve" data-clinic-field="phone"></p></div>
+          <div><h3>Visit us</h3><p class="preserve" data-clinic-field="address"></p></div>
+          <div><h3>Opening hours</h3><p class="preserve" data-clinic-field="hours"></p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <span>✳ <span data-clinic-field="name"></span></span>
+      <span>Care for every step.</span>
+    </div>
+  </footer>
+</body>
+</html>
