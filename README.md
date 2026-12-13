@@ -12,10 +12,11 @@ published on GitHub Pages; it does not require a server or a build step.
   line. Replace the sample details before publishing.
 - Edit `index.html` and `staff/index.html` for the page structure and
   `style.css` for their appearance. `app.js` puts clinic details into the pages.
-- Serve the site over HTTP to preview navigation, for example with
-  `python3 -m http.server 8000`, then visit <http://localhost:8000>. The staff
-  page is at `/staff/` (requests to `/staff` redirect there). JavaScript must
-  be enabled.
+- From the repository root, serve the site over HTTP to preview navigation,
+  for example with `python3 -m http.server 8000`, then visit
+  <http://localhost:8000>. Running the server from another directory can make
+  site assets such as the logo unavailable. The staff page is at `/staff/`
+  (requests to `/staff` redirect there). JavaScript must be enabled.
 
 The former password-protected `/admin` page is no longer available. Changes are
 made in the repository and become public when committed and deployed. Any

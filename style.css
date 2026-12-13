@@ -7,7 +7,7 @@ body { margin: 0; }
 .header-inner, .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 0; }
 .brand { display: inline-flex; align-items: center; gap: .65rem; color: #1d6258; font-size: 1.35rem; font-weight: 750; text-decoration: none; }
 .brand span { color: #173c38; }
-.brand-logo { width: 2.75rem; height: 2.75rem; object-fit: contain; }
+.brand-logo { width: 4rem; height: 4rem; object-fit: contain; }
 .site-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 .nav-link { color: #173c38; font-weight: 650; text-decoration: none; }
 
@@ -38,7 +38,7 @@ p { line-height: 1.7; }
 .preserve { white-space: pre-line; }
 footer { background: #173c38; color: #e7f2eb; font-size: .85rem; }
 .footer-brand { display: inline-flex; align-items: center; gap: .55rem; }
-.footer-logo { width: 2.25rem; height: 2.25rem; object-fit: contain; filter: brightness(0) invert(1); }
+.footer-logo { width: 3rem; height: 3rem; object-fit: contain; filter: brightness(0) invert(1); }
 .error { color: #a52222; }
 
 /* Small screens */
