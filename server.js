@@ -40,7 +40,7 @@ function createApp({ password, dataDir }) {
   if (!password) throw new Error('ADMIN_PASSWORD must be set');
   const file = path.join(dataDir, 'clinic.json');
   const token = crypto.randomBytes(32).toString('hex');
-  const expectedAuth = crypto.createHash('sha256').update(`admin:${password}`).digest();
+  const expectedAuth = Buffer.from(`admin:${password}`);
 
   function readClinic() {
     try {
@@ -57,8 +57,8 @@ function createApp({ password, dataDir }) {
   function authorized(req) {
     const match = /^Basic ([A-Za-z0-9+/]+={0,2})$/i.exec(req.headers.authorization || '');
     if (!match) return false;
-    const supplied = crypto.createHash('sha256').update(Buffer.from(match[1], 'base64')).digest();
-    return crypto.timingSafeEqual(supplied, expectedAuth);
+    const supplied = Buffer.from(match[1], 'base64');
+    return supplied.length === expectedAuth.length && crypto.timingSafeEqual(supplied, expectedAuth);
   }
 
   function send(res, status, body, type = 'text/html; charset=utf-8', headers = {}) {
